@@ -65,73 +65,101 @@ export async function registerRoutes(
 async function seedDatabase() {
   const projects = await storage.getProjects();
   if (projects.length === 0) {
-    console.log("Seeding database...");
+    console.log("Seeding database with Janavi's portfolio...");
     
-    // Seed Projects
+    // Seed Projects - Janavi's actual projects
     await storage.createProject({
-      title: "Neon Nexus",
-      description: "A futuristic 3D dashboard for managing cyber-assets. Built with Three.js and WebGL.",
-      imageUrl: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000",
-      projectUrl: "#",
-      tags: ["React", "Three.js", "WebGL"],
+      title: "Ticket Booking Agent",
+      description: "An intelligent Agentic AI system that automates ticket booking workflows using natural language processing and autonomous decision-making capabilities.",
+      imageUrl: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1000",
+      tags: ["Agentic AI", "Python", "NLP"],
       isFeatured: true
     });
     
     await storage.createProject({
-      title: "Glitch Stream",
-      description: "Real-time video streaming platform with rave-inspired visual effects overlay.",
-      imageUrl: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=1000",
-      repoUrl: "#",
-      tags: ["Next.js", "WebRTC", "Framer Motion"],
+      title: "Math With Hand Gesture",
+      description: "Computer vision application using OpenCV to recognize hand gestures and perform mathematical operations in real-time.",
+      imageUrl: "https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&q=80&w=1000",
+      tags: ["OpenCV", "Python", "Computer Vision"],
       isFeatured: true
     });
 
     await storage.createProject({
-      title: "Synthwave Audio Visualizer",
-      description: "Audio reactive web application that generates rave visuals based on microphone input.",
-      imageUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1000",
-      tags: ["WebAudio API", "Canvas", "React"],
+      title: "Automatic Plant Watering System",
+      description: "IoT-based smart irrigation system using Arduino Uno R3, soil moisture sensors, and 5V relay for automated plant care.",
+      imageUrl: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&q=80&w=1000",
+      tags: ["Arduino", "IoT", "Sensors"],
+      isFeatured: true
+    });
+
+    await storage.createProject({
+      title: "Hospital Database Management System",
+      description: "Comprehensive database solution for hospital management using SQL, DBMS principles, and relational algebra for efficient data handling.",
+      imageUrl: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?auto=format&fit=crop&q=80&w=1000",
+      tags: ["SQL", "DBMS", "MySQL"],
       isFeatured: false
     });
 
-    // Seed Experience
+    await storage.createProject({
+      title: "Student Calc",
+      description: "Cross-platform mobile calculator application built with Flutter and Dart, featuring a clean UI and essential calculation functions for students.",
+      imageUrl: "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?auto=format&fit=crop&q=80&w=1000",
+      tags: ["Flutter", "Dart", "Mobile App"],
+      isFeatured: false
+    });
+
+    // Seed Experience - Janavi's actual experience
     await storage.createExperience({
-      role: "Senior Creative Developer",
-      company: "CyberSpace Agency",
-      duration: "2023 - Present",
-      description: "Leading the development of immersive 3D web experiences for global brands. Specializing in WebGL and performance optimization.",
+      role: "Mobile App Development Intern",
+      company: "RunShaw Technologies Pvt. Ltd.",
+      duration: "Jul 2025 - Aug 2025",
+      description: "Developed mobile applications using Flutter framework. Gained hands-on experience in app development lifecycle, UI/UX implementation, and cross-platform development practices.",
       order: 1
     });
     
     await storage.createExperience({
-      role: "Frontend Engineer",
-      company: "Future Corp",
-      duration: "2021 - 2023",
-      description: "Built high-performance React applications with complex animation states. Migrated legacy systems to modern Jamstack architectures.",
+      role: "Event Coordinator",
+      company: "MITM Innovatex Club",
+      duration: "2023 - Present",
+      description: "Actively contributed to innovation-driven events and technical activities at the institute. Organized workshops and hackathons to foster technical skills among students.",
       order: 2
     });
 
-    // Seed Skills
+    await storage.createExperience({
+      role: "Volunteer Teacher",
+      company: "Arivu Program",
+      duration: "2024",
+      description: "Taught government school children as part of a community outreach initiative. Enhanced social impact and developed leadership and communication skills.",
+      order: 3
+    });
+
+    // Seed Skills - Janavi's actual skills
     const skillsList = [
-      { name: "React / Next.js", category: "Frontend", proficiency: 95 },
-      { name: "TypeScript", category: "Languages", proficiency: 90 },
-      { name: "Three.js / R3F", category: "3D", proficiency: 85 },
-      { name: "GLSL Shaders", category: "3D", proficiency: 75 },
-      { name: "Node.js", category: "Backend", proficiency: 80 },
-      { name: "PostgreSQL", category: "Database", proficiency: 70 },
-      { name: "Framer Motion", category: "Animation", proficiency: 95 }
+      { name: "Python", category: "Languages", proficiency: 90 },
+      { name: "C", category: "Languages", proficiency: 85 },
+      { name: "Dart (Flutter)", category: "Languages", proficiency: 75 },
+      { name: "Agentic AI", category: "AI/ML", proficiency: 80 },
+      { name: "Scikit-learn", category: "AI/ML", proficiency: 85 },
+      { name: "NumPy & Pandas", category: "AI/ML", proficiency: 85 },
+      { name: "Seaborn", category: "Data Viz", proficiency: 80 },
+      { name: "MongoDB", category: "Database", proficiency: 75 },
+      { name: "MySQL", category: "Database", proficiency: 80 },
+      { name: "Git & GitHub", category: "Tools", proficiency: 85 },
+      { name: "Jupyter Notebook", category: "Tools", proficiency: 90 },
+      { name: "Android Studio", category: "Tools", proficiency: 70 },
+      { name: "OpenCV", category: "AI/ML", proficiency: 75 }
     ];
     
     for (const skill of skillsList) {
       await storage.createSkill(skill);
     }
 
-    // Seed Education
+    // Seed Education - Janavi's actual education
     await storage.createEducation({
-      degree: "B.S. Computer Science (Digital Arts)",
-      school: "Tech University",
-      year: "2017 - 2021",
-      description: "Focused on Computer Graphics and Human-Computer Interaction."
+      degree: "B.E. in Computer Science (AI & ML)",
+      school: "Maharaja Institute of Technology Mysore (MITM)",
+      year: "2023 - 2027",
+      description: "CGPA: 8.59/10. Specializing in Artificial Intelligence and Machine Learning with focus on practical applications and research."
     });
 
     console.log("Database seeded successfully!");

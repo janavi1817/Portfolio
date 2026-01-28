@@ -23,14 +23,14 @@ export default function Home() {
           />
           
           <GlitchText 
-            text="CREATIVE DEVELOPER" 
+            text="JANAVI N S" 
             as="h2" 
             className="text-primary font-mono text-sm md:text-xl tracking-[0.2em] mb-2" 
             delay={0.2} 
           />
           
           <GlitchText 
-            text="BUILDING THE" 
+            text="AI & ML" 
             as="h1" 
             className="text-6xl md:text-9xl font-black font-display leading-[0.9] text-white" 
             delay={0.4} 
@@ -38,13 +38,19 @@ export default function Home() {
           
           <div className="flex flex-wrap items-baseline gap-4">
             <GlitchText 
-              text="DIGITAL" 
+              text="DEVELOPER" 
               as="h1" 
               className="text-6xl md:text-9xl font-black font-display leading-[0.9] text-transparent text-stroke hover:text-white transition-colors duration-300" 
               delay={0.6} 
             />
              <GlitchText 
-              text="FUTURE" 
+              text="+" 
+              as="h1" 
+              className="text-6xl md:text-9xl font-black font-display leading-[0.9] text-primary" 
+              delay={0.7} 
+            />
+             <GlitchText 
+              text="INNOVATOR" 
               as="h1" 
               className="text-6xl md:text-9xl font-black font-display leading-[0.9] text-white" 
               delay={0.8} 
@@ -57,8 +63,8 @@ export default function Home() {
             transition={{ delay: 1, duration: 1 }}
             className="mt-8 text-muted-foreground font-mono max-w-lg text-sm md:text-base leading-relaxed border-l-2 border-white/20 pl-4"
           >
-            Crafting immersive web experiences with React, Three.js, and raw chaotic energy. 
-            Full-stack engineering meets avant-garde design.
+            Enthusiastic Computer Science (AI & ML) student passionate about Agentic AI, IoT, and automation. 
+            Building intelligent solutions with Python, OpenCV, and cutting-edge machine learning.
           </motion.p>
 
           <motion.div 

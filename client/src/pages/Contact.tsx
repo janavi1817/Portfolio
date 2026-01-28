@@ -93,9 +93,10 @@ export default function Contact() {
           </button>
         </form>
         
-        <div className="mt-16 pt-8 border-t border-white/10 flex justify-between font-mono text-sm text-muted-foreground">
-          <span>BASED_IN_CYBERSPACE</span>
-          <a href="mailto:hello@example.com" className="hover:text-white transition-colors">HELLO@EXAMPLE.COM</a>
+        <div className="mt-16 pt-8 border-t border-white/10 flex flex-wrap justify-between gap-4 font-mono text-sm text-muted-foreground">
+          <span>BASED_IN_MYSORE, KARNATAKA</span>
+          <a href="mailto:janavipatel127@gmail.com" className="hover:text-primary transition-colors">JANAVIPATEL127@GMAIL.COM</a>
+          <a href="https://www.linkedin.com/in/janavi-n-s" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">LINKEDIN</a>
         </div>
       </div>
     </PageTransition>

@@ -12,28 +12,30 @@ export default function About() {
             <GlitchText text="WHO_AM_I?" className="text-primary font-mono text-xl" />
           </div>
           <h1 className="text-5xl md:text-7xl font-display font-bold leading-tight">
-            CODING FROM <br />
-            <span className="text-transparent text-stroke">THE VOID.</span>
+            JANAVI <br />
+            <span className="text-transparent text-stroke">N S</span>
           </h1>
           
           <div className="space-y-6 text-muted-foreground font-body text-lg leading-relaxed">
             <p>
-              I'm a full-stack developer obsessed with the intersection of design and technology. 
-              Born in the digital age, I speak fluent JavaScript and dream in vertex shaders.
+              I'm an enthusiastic and detail-oriented Computer Science Engineering (AI & ML) student 
+              with strong skills in Python, C, Agentic AI, and problem-solving. Currently pursuing my B.E. 
+              at Maharaja Institute of Technology Mysore with a CGPA of 8.59.
             </p>
             <p>
-              My philosophy is simple: <span className="text-white font-bold">If it's boring, it's broken.</span>
-              I build interfaces that feel alive, responsive, and maybe a little unpredictable.
-              Using modern stacks like React, Next.js, and Three.js, I push browsers to their absolute limits.
+              My passion lies in <span className="text-white font-bold">Artificial Intelligence, Machine Learning, and IoT.</span>
+              I believe in building intelligent systems that solve real-world problems. From gesture-based 
+              math applications to automated plant watering systems, I love creating solutions that bridge 
+              the gap between innovation and practicality.
             </p>
             <p>
-              When I'm not coding, I'm probably exploring brutalist architecture, making digital art, 
-              or trying to understand the secrets of the universe.
+              Beyond academics, I actively pursue dance as a creative outlet and engage in social service 
+              initiatives through the Arivu Program, teaching government school children as part of community outreach.
             </p>
           </div>
 
-          <div className="flex gap-4 pt-4">
-            {["Available for hire", "Based in The Cloud", "Night Owl"].map((tag, i) => (
+          <div className="flex flex-wrap gap-4 pt-4">
+            {["Mysore, Karnataka", "AI & ML Specialist", "IoT Enthusiast", "Event Coordinator"].map((tag, i) => (
               <div key={i} className="px-3 py-1 border border-white/10 rounded-full text-xs font-mono text-accent">
                 {tag}
               </div>
