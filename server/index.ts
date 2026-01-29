@@ -83,7 +83,11 @@ export const setupApp = async () => {
   // setting up all the other routes so the catch-all route
   // doesn't interfere with the other routes
   if (process.env.NODE_ENV === "production") {
-    serveStatic(app);
+    // Only serve static files if we're not on Vercel
+    // Vercel handles static files via vercel.json rewrites
+    if (!process.env.VERCEL) {
+      serveStatic(app);
+    }
   } else {
     const { setupVite } = await import("./vite");
     await setupVite(httpServer, app);
