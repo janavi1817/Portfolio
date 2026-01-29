@@ -59,7 +59,11 @@ app.use((req, res, next) => {
   next();
 });
 
-(async () => {
+let isSetup = false;
+
+export const setupApp = async () => {
+  if (isSetup) return app;
+
   await registerRoutes(httpServer, app);
 
   app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
@@ -85,19 +89,25 @@ app.use((req, res, next) => {
     await setupVite(httpServer, app);
   }
 
-  // ALWAYS serve the app on the port specified in the environment variable PORT
-  // Other ports are firewalled. Default to 5000 if not specified.
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || "5000", 10);
-  httpServer.listen(
-    {
-      port,
-      host: "0.0.0.0",
-      reusePort: true,
-    },
-    () => {
-      log(`serving on port ${port}`);
-    },
-  );
-})();
+  isSetup = true;
+  return app;
+};
+
+// Start server if this file is run directly
+if (process.argv[1] === import.meta.filename || process.argv[1].endsWith('index.ts') && !process.env.VERCEL) {
+  setupApp().then(() => {
+    const port = parseInt(process.env.PORT || "5000", 10);
+    httpServer.listen(
+      {
+        port,
+        host: "0.0.0.0",
+      },
+      () => {
+        log(`serving on port ${port}`);
+      },
+    );
+  });
+}
+
+export default app;
+
